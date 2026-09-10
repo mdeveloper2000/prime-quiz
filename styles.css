@@ -1,0 +1,40 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--p-blue-400);
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#app {
+    width: 70%;
+    margin: 0 auto;
+}
+
+.p-button:first-of-type {
+    float: right;
+    margin-bottom: 20px;
+}
+
+.p-progressbar, .p-skeleton {
+    height: 1.5rem !important;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.answer:hover {
+    cursor: pointer;
+    background-color: var(--p-blue-200);
+}
+
+.container .p-progressbar {
+    background-color: var(--p-red-500);
+}

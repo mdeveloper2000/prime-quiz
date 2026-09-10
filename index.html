@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/primevue@4.5.5/umd/primevue.min.js"></script>
+    <script src="https://unpkg.com/@primeuix/themes/umd/aura.js"></script>
+    <link href="https://unpkg.com/primeicons/primeicons.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <title>Prime Quiz</title>
+</head>
+
+<body>
+    <div id="app">
+        <p-panel header="Prime Quiz">
+            <p>
+                <i class="pi pi-tags"></i> Categoria: {{category}}
+            </p>             
+            <div v-if="!running && questionIndex === 0">
+                <p-button icon="pi pi-check" severity="info" :label="started ? 'Reiniciar' : 'Iniciar'" @click="start"></p-button>
+            </div>
+            <p-skeleton v-if="!running"></p-skeleton>
+            <p-progressbar :value="progressbarWidth" v-if="running">Pergunta {{questionIndex + 1}} de {{totalQuestions}}</p-progressbar>
+            <div class="container">
+                <p-skeleton v-if="!running"></p-skeleton>                
+                <p-message severity="warn" icon="pi pi-spin pi-spinner" v-if="running">{{question.question}}</p-message>
+                <p-skeleton v-if="!running"></p-skeleton>
+                <p-message severity="info" class="answer" v-if="running" @click="checkAnswer(question.answer1)">{{question.answer1}}</p-message>
+                <p-skeleton v-if="!running"></p-skeleton>
+                <p-message severity="info" class="answer" v-if="running" @click="checkAnswer(question.answer2)">{{question.answer2}}</p-message>
+                <p-skeleton v-if="!running"></p-skeleton>
+                <p-message severity="info" class="answer" v-if="running" @click="checkAnswer(question.answer3)">{{question.answer3}}</p-message>
+                <p-skeleton v-if="!running"></p-skeleton>
+                <p-message severity="info" class="answer" v-if="running" @click="checkAnswer(question.answer4)">{{question.answer4}}</p-message>                
+            </div>
+            <div class="container">
+                <p-skeleton v-if="!started"></p-skeleton>
+                <p-progressbar :value="timebarWidth" v-if="running">{{}}</p-progressbar>
+                <p-skeleton v-if="!running && !showStatus"></p-skeleton>
+                <p-message icon="pi pi-trophy" :severity="correctAnswers > 5 ? 'info' : 'error'" v-if="showStatus">{{status}}</p-message>
+            </div>
+        </p-panel>
+    </div>    
+    <script src="app.js"></script>
+</body>
+
+</html>
